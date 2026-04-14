@@ -1,13 +1,13 @@
 import "./index.css"
 
 const Grid=(props)=>{
-    const {isSelected,isColored,updateSelectedBoxes,id}=props
+    const {isSelected,isColored,updateSelectedBoxes,id,isSelectionOn}=props
     
      
     return <button 
                 onClick={()=>updateSelectedBoxes(id)}
-                className={isSelected || isColored?"square color-square":"square"}>
-
+                className={(isSelected && isSelectionOn) || isColored ?"square color-square":"square"}>
+                 
     </button>
 }
 export default Grid
