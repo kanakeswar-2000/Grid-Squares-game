@@ -1,5 +1,5 @@
 import "./index.css"
-import {useState } from "react"
+import {useState , useEffect} from "react"
 import Grid from "../Grid"
 
 const getColoredBoxesIndexs=(g)=>{
@@ -52,16 +52,14 @@ const GridGame=()=>{
         setSelectedBoxes([])
         setIsSelectionOn(false)
     }
+    useEffect(()=>{
+        setTimeout(()=>{
+            setDefinedBoxes(coloredBoxes)
+            setColoredBoxes([])
+            setIsSelectionOn(true)
+        },5000)
+    },[dimension])
      
-    const timerId=setTimeout(()=>{
-        setDefinedBoxes(coloredBoxes)
-        setIsSelectionOn(true)
-        setColoredBoxes([])
-    },5000)
-
-    if (coloredBoxes.length===0){
-        clearTimeout(timerId)
-    }
 
     console.log(definedBoxes)
     console.log(selectedBoxes)
