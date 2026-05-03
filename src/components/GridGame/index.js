@@ -52,14 +52,16 @@ const GridGame=()=>{
         setSelectedBoxes([])
         setIsSelectionOn(false)
     }
-    useEffect(()=>{
-        setTimeout(()=>{
+     
+    const timerId=setTimeout(()=>{
             setDefinedBoxes(coloredBoxes)
             setColoredBoxes([])
             setIsSelectionOn(true)
-        },5000)
-    },[dimension])
-     
+        },dimension*1000)
+    
+    if (coloredBoxes.length===0){
+        clearTimeout(timerId)
+    }
 
     console.log(definedBoxes)
     console.log(selectedBoxes)
